@@ -1,0 +1,8 @@
+services:
+  api:
+    volumes:
+      - ../overlays/librechat.yaml:/app/librechat.yaml:ro
+      - ../mcp:/app/adi-mcp:ro
+    environment:
+      CONFIG_PATH: /app/librechat.yaml
+

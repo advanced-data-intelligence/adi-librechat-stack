@@ -1,0 +1,33 @@
+# ADI LibreChat overlay.
+# Mount this file into LibreChat as /app/librechat.yaml.
+#
+# Ollama's OpenAI-compatible endpoint is exposed at /v1.
+# Inside Docker Desktop, host.docker.internal reaches the host Ollama service.
+
+version: 1.2.1
+
+cache: true
+
+endpoints:
+  custom:
+    - name: "ADI Local"
+      apiKey: "ollama"
+      baseURL: "http://host.docker.internal:11434/v1/"
+      models:
+        fetch: true
+        default:
+          - "hf.co/AdvancedDataIntelligence/adi-qwen3.5-4b-glm5.2-general-GGUF:Q4_K_M"
+          - "hf.co/AdvancedDataIntelligence/adi-qwen3.5-9b-glm5.2-general-GGUF"
+          - "hf.co/AdvancedDataIntelligence/adi-qwen3-8b-glm5.2-general-GGUF:Q4_K_M"
+          - "hf.co/AdvancedDataIntelligence/adi-qwen2.5-coder-7b-kimi2.7-code-GGUF:Q4_K_M"
+      titleConvo: true
+      titleModel: "hf.co/AdvancedDataIntelligence/adi-qwen3.5-4b-glm5.2-general-GGUF:Q4_K_M"
+      summarize: false
+      summaryModel: "hf.co/AdvancedDataIntelligence/adi-qwen3.5-4b-glm5.2-general-GGUF:Q4_K_M"
+      forcePrompt: false
+      modelDisplayLabel: "ADI Local"
+
+# MCP examples live in ../mcp.
+# Wire your real MCP server definitions into LibreChat according to the
+# LibreChat MCP docs for your installed version.
+
